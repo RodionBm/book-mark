@@ -1,70 +1,70 @@
-# Getting Started with Create React App
+# Book Mark
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A simple bookmark manager built with **React**. Save links with a name, open
+them in one click, and remove the ones you no longer need.
 
-## Available Scripts
+🔗 **Live demo:** https://rodionbm.github.io/book-mark/
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- **Save a bookmark**: enter a name and a URL, then click **Save**. Both
+  fields are required.
+- **Open it**: click a bookmark's name to open the link in a new tab.
+- **Delete it**: click **×** next to a bookmark.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Bookmarks are kept in the page's memory only, so they are cleared when the
+page is reloaded.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Built with
 
-### `npm test`
+- [React 19](https://react.dev) with the `useState` hook
+- [Create React App](https://create-react-app.dev) (`react-scripts`)
+- [gh-pages](https://www.npmjs.com/package/gh-pages) for deployment to GitHub Pages
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Project structure
 
-### `npm run build`
+```
+src/index.js   the whole app: form, bookmark list, save/delete logic
+public/        HTML template, favicon, icons and web app manifest
+package.json   dependencies and npm scripts
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Run it locally
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Requires [Node.js](https://nodejs.org).
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```
+git clone https://github.com/RodionBm/book-mark.git
+cd book-mark
+npm install
+npm start
+```
 
-### `npm run eject`
+The app opens at http://localhost:3000 and reloads when you save changes.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Available scripts
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+| Command | What it does |
+|---|---|
+| `npm start` | Runs the development server |
+| `npm run build` | Creates an optimized production build in `build/` |
+| `npm test` | Runs the tests in watch mode |
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Deploying to GitHub Pages
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+The live demo is served from the `gh-pages` branch. To set up deployment, add
+these two entries to `package.json` once:
 
-## Learn More
+```json
+"homepage": "https://rodionbm.github.io/book-mark",
+"scripts": {
+  "predeploy": "npm run build",
+  "deploy": "gh-pages -d build"
+}
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Keep the existing scripts next to the two new ones. Then publish with:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```
+npm run deploy
+```

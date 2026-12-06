@@ -5,8 +5,8 @@ import App, { normalizeUrl, STORAGE_KEY } from "./App";
 beforeEach(() => localStorage.clear());
 
 function addBookmark(name, url) {
-  fireEvent.change(screen.getByPlaceholderText("Name"), { target: { value: name } });
-  fireEvent.change(screen.getByPlaceholderText("URL"), { target: { value: url } });
+  fireEvent.change(screen.getByLabelText("Name"), { target: { value: name } });
+  fireEvent.change(screen.getByLabelText("URL"), { target: { value: url } });
   fireEvent.click(screen.getByRole("button", { name: "Save" }));
 }
 
@@ -21,7 +21,7 @@ test("normalizeUrl adds https and rejects unsafe or invalid input", () => {
 test("saves a bookmark that opens in a new tab", () => {
   render(<App />);
   addBookmark("Example", "example.com");
-  const link = screen.getByRole("link", { name: "Example" });
+  const link = screen.getByRole("link", { name: /Example/ });
   expect(link).toHaveAttribute("href", "https://example.com/");
   expect(link).toHaveAttribute("target", "_blank");
 });
@@ -46,5 +46,18 @@ test("keeps bookmarks after a reload", () => {
   unmount();
   expect(JSON.parse(localStorage.getItem(STORAGE_KEY))).toHaveLength(1);
   render(<App />);
-  expect(screen.getByRole("link", { name: "Example" })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /Example/ })).toBeInTheDocument();
+});
+
+test("shows the domain and filters with search", () => {
+  render(<App />);
+  addBookmark("Example", "www.example.com/docs");
+  addBookmark("GitHub", "github.com");
+  addBookmark("MDN", "developer.mozilla.org");
+  addBookmark("Wikipedia", "wikipedia.org");
+  expect(screen.getByText("example.com")).toBeInTheDocument();
+  expect(screen.getByText("4 saved links")).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText("Search bookmarks"), { target: { value: "git" } });
+  expect(screen.getAllByRole("link")).toHaveLength(1);
+  expect(screen.getByRole("link", { name: /GitHub/ })).toBeInTheDocument();
 });

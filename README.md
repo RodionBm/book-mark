@@ -11,11 +11,15 @@ them in one click, and remove the ones you no longer need.
   **Save**. You can type `example.com`; `https://` is added for you.
 - **Validation**: invalid addresses and unsafe links (such as `javascript:`)
   are rejected with a message.
-- **Open it**: click a bookmark's name to open the link in a new tab.
+- **Open it**: click a bookmark to open the link in a new tab. Each bookmark
+  shows a colored letter badge, its name and its domain.
+- **Search**: once you have more than three bookmarks, a search box filters
+  them by name or address.
 - **Delete it**: click **×** next to a bookmark.
 - **Saved automatically**: bookmarks are stored in your browser
   (`localStorage`), so they are still there after a reload.
-- Responsive layout that works on phones as well as desktops.
+- Clean, responsive design (white cards on a soft teal gradient, Inter font)
+  that works on phones as well as desktops.
 
 ## Built with
 
